@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Jeff Peters</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  @font-face { font-family:"Bricolage"; src:url("/assets/fonts/bricolage.woff2") format("woff2"); font-weight:200 800; font-display:swap; }
+  @font-face { font-family:"Newsreader"; src:url("/assets/fonts/newsreader.woff2") format("woff2"); font-weight:200 800; font-display:swap; }
+  :root { --sky:#e9edf3; --ink:#1b2340; --dusk:#5d6684; --signal:#f2b705; --peri:#6d7fd8; --rule:#c9d0dc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --sky:#111a33; --ink:#e4e8f3; --dusk:#929bb8; --signal:#f5c02a; --peri:#8d9cf2; --rule:#2a3560; }
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    margin:0; background:var(--sky); color:var(--ink);
+    font-family:"Newsreader", Georgia, serif; font-size:20px; line-height:1.55;
+    display:grid; place-items:center; padding:24px; -webkit-font-smoothing:antialiased;
+  }
+  main { max-width:520px; text-align:center; }
+  svg { width:220px; height:220px; display:block; margin:0 auto 28px; overflow:visible; }
+  h1 { font-family:"Bricolage", Arial, sans-serif; font-weight:750; font-size:clamp(40px,8vw,64px); letter-spacing:-0.04em; line-height:1; margin:0 0 14px; }
+  p { margin:0 0 28px; color:var(--dusk); }
+  a { font-family:"Bricolage", Arial, sans-serif; font-weight:600; font-size:17px; color:var(--ink); text-underline-offset:0.18em; text-decoration-thickness:1px; }
+  a:hover { text-decoration-color:var(--peri); }
+  :focus-visible { outline:2px solid var(--peri); outline-offset:3px; border-radius:4px; }
+  .drift { animation:drift 9s ease-in-out infinite alternate; transform-origin:0 0; }
+  @keyframes drift { from { transform:translate(112px,-50px); } to { transform:translate(126px,-66px); } }
+  @media (prefers-reduced-motion: reduce) { .drift { animation:none; transform:translate(118px,-56px); } }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="-110 -110 220 220" aria-hidden="true">
+    <circle r="62" fill="none" style="stroke:var(--rule)" stroke-width="1.5"/>
+    <circle r="96" fill="none" style="stroke:var(--rule)" stroke-width="1.5" stroke-dasharray="2 6"/>
+    <circle r="30" style="fill:var(--ink)"/>
+    <g class="drift"><circle r="11" style="fill:var(--signal)"/></g>
+  </svg>
+  <h1>Off the map</h1>
+  <p>There's no page at this address. It may have moved, or the link may have a typo.</p>
+  <a href="/">Back to jpeters.me</a>
+</main>
+</body>
+</html>

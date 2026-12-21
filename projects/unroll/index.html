@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unroll · The podcast app that skips the ads</title>
+<meta name="description" content="Unroll is a podcast app for iPhone that skips ads on-device and collects absolutely no data. Coming soon.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jeff Peters">
+<meta property="og:title" content="Unroll: podcasts, minus the ads">
+<meta property="og:description" content="A podcast app for iPhone that skips ads on your phone and collects no data. Coming soon.">
+<meta property="og:url" content="https://jpeters.me/projects/unroll/">
+<meta property="og:image" content="https://jpeters.me/projects/unroll/og-unroll.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unroll app icon with the headline Podcasts, minus the ads">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unroll: podcasts, minus the ads">
+<meta name="twitter:description" content="A podcast app for iPhone that skips ads on your phone and collects no data. Coming soon.">
+<meta name="twitter:image" content="https://jpeters.me/projects/unroll/og-unroll.png">
+<link rel="canonical" href="https://jpeters.me/projects/unroll/">
+<meta name="theme-color" content="#0f0d0c">
+<link rel="icon" type="image/png" sizes="32x32" href="/projects/unroll/favicon-32.png">
+<link rel="apple-touch-icon" href="/projects/unroll/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a3d'/%3E%3Cstop offset='1' stop-color='%23c2410c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M12 26v12M22 18v28M32 10v44M42 20v24M52 28v8' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0f0d0c;
+    --bg2: #171412;
+    --fg: #f4efe8;
+    --muted: #a39b91;
+    --line: #2a2522;
+    --a1: #ff7a3d;
+    --a2: #c2410c;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: var(--sans); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 14px; }
+  nav a { color: var(--muted); text-decoration: none; transition: color .15s; }
+  nav a:hover { color: var(--fg); }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--fg) !important; font-weight: 600; font-size: 16px; }
+
+  .app-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(145deg, var(--a1), var(--a2));
+    display: grid; place-items: center; flex: none;
+  }
+  .app-icon svg { width: 60%; height: 60%; }
+
+  /* Hero */
+  .hero { position: relative; padding: 72px 0 96px; text-align: center; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% -20% auto; height: 520px; z-index: -1;
+    background: radial-gradient(closest-side, rgba(255,122,61,.22), transparent 70%);
+  }
+  .hero .app-icon { width: 96px; height: 96px; border-radius: 24px; margin: 0 auto 32px; box-shadow: 0 20px 60px -10px rgba(255,122,61,.45); }
+  .eyebrow {
+    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--a1); border: 1px solid rgba(255,122,61,.4); border-radius: 99px; padding: 4px 12px; margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(42px, 8vw, 80px); line-height: 1; letter-spacing: -0.035em; font-weight: 700;
+    margin: 0 auto 24px; max-width: 14ch;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(120deg, var(--a1), #ffb37d);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { font-size: clamp(18px, 2.4vw, 21px); color: var(--muted); max-width: 40ch; margin: 0 auto 40px; }
+
+  .store {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--fg); color: var(--bg); text-decoration: none;
+    padding: 12px 22px 12px 18px; border-radius: 14px; font-weight: 600;
+    opacity: .9; cursor: default;
+  }
+  .store svg { width: 24px; height: 24px; }
+  .store small { display: block; font-size: 11px; font-weight: 500; opacity: .7; line-height: 1.1; }
+  .store span { line-height: 1.15; text-align: left; }
+  .note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+  /* Waveform demo */
+  .wave {
+    margin: 64px auto 0; max-width: 620px; padding: 22px 24px;
+    background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; text-align: left;
+  }
+  .wave-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .bars { display: flex; align-items: center; gap: 3px; height: 56px; }
+  .bars i { flex: 1; border-radius: 2px; background: var(--fg); opacity: .85; }
+  .bars i.ad { background: var(--line); opacity: 1; }
+  .legend { display: flex; gap: 18px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  /* Sections */
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(30px, 4.5vw, 44px); letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 16px; font-weight: 700; }
+  .section-sub { color: var(--muted); font-size: 19px; max-width: 52ch; margin: 0 0 48px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 28px;
+  }
+  .card .ic {
+    width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 18px;
+    background: rgba(255,122,61,.12); color: var(--a1);
+  }
+  .card .ic svg { width: 20px; height: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .privacy { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  @media (max-width: 760px) { .privacy { grid-template-columns: 1fr; gap: 32px; } }
+  .pledge {
+    font-family: var(--serif); font-size: clamp(24px, 3vw, 30px); line-height: 1.35; margin: 0;
+    padding-left: 24px; border-left: 3px solid var(--a1);
+  }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 12px; align-items: flex-start; }
+  .checks svg { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--a1); }
+
+  .unrolled {
+    background: linear-gradient(140deg, #2a140a, #170d08 60%);
+    border: 1px solid #3a2216; border-radius: 24px; padding: 48px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+  }
+  @media (max-width: 760px) { .unrolled { grid-template-columns: 1fr; padding: 32px; } }
+  .stat-stack { display: grid; gap: 12px; }
+  .stat { background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.06); border-radius: 14px; padding: 16px 18px; }
+  .stat .k { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  .stat .v { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .stat .v span { color: var(--a1); }
+
+  .cta { text-align: center; }
+  .cta h2 { margin-bottom: 12px; }
+  .cta p { color: var(--muted); margin: 0 auto 32px; max-width: 46ch; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/projects/unroll/">
+        <span class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M4 9v6M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></span>
+        Unroll
+      </a>
+      <a href="/">by Jeff Peters</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></div>
+      <div class="eyebrow">Coming soon to iPhone</div>
+      <h1>Podcasts, <em>minus the ads.</em></h1>
+      <p class="sub">Unroll finds the ad reads in your shows and skips right past them. Everything happens on your phone, and nothing about you ever leaves it.</p>
+      <div class="store" aria-label="Coming soon on the App Store">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.17-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.27-.87-2.29-3.46zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+        <span><small>Coming soon on the</small>App Store</span>
+      </div>
+      <p class="note">No waitlist, no email signup. We'd rather not have your data.</p>
+
+      <div class="wave" aria-hidden="true">
+        <div class="wave-head"><span>Episode 214 · 58:12</span><span>2 ad breaks skipped · 4:30 saved</span></div>
+        <div class="bars" id="bars"></div>
+        <div class="legend"><span><b style="background:var(--fg)"></b>Show</span><span><b style="background:var(--line)"></b>Ads, skipped</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Everything you want from a podcast app.</h2>
+      <p class="section-sub">All the features serious listeners expect, built from the ground up to be faster, cleaner, and on your side.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8V4zM19 5v14"/></svg></div>
+          <h3>Automatic ad skipping</h3>
+          <p>Ad detection runs entirely on-device. Host reads and inserted spots get skipped without you touching a thing.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.7A4 4 0 0 0 6.5 19z"/></svg></div>
+          <h3>Syncs through iCloud</h3>
+          <p>Your subscriptions, queue, and progress follow you across devices using your own iCloud. No Unroll account needed.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>Private &amp; premium feeds</h3>
+          <p>Add password-protected feeds from Patreon, Supercast, and others. Credentials stay in Apple Keychain.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></div>
+          <h3>Unrolled, your year in listening</h3>
+          <p>A yearly recap of your shows, hours, and habits, generated on your phone and seen only by you.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>No third-party SDKs</h3>
+          <p>No analytics, no ad networks, no crash-reporting services phoning home. Just the app.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Built with listeners</h3>
+          <p>Feature requests actually shape the roadmap. Unroll is independent and answers to the people who use it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap privacy">
+      <div>
+        <h2>We collect nothing. Really.</h2>
+        <p class="pledge">Most apps treat your attention as the product. Unroll doesn't track you, profile you, or sell anything about you, because it never has anything to sell.</p>
+      </div>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span>No accounts, no sign-up, no email required</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span>No analytics or usage tracking of any kind</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span>Ad detection processed on your device, never on a server</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span>Your data syncs only through your own iCloud</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span>This page doesn't use cookies or trackers either</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="unrolled">
+        <div>
+          <div class="eyebrow">Unrolled</div>
+          <h2>Your year in podcasts, kept to yourself.</h2>
+          <p class="section-sub" style="margin:0">At the end of every year, Unroll wraps up what you listened to and how much time ad skipping gave back to you. It's built on your phone from your own history, and shared only if you choose to.</p>
+        </div>
+        <div class="stat-stack" aria-hidden="true">
+          <div class="stat"><div class="k">Hours listened</div><div class="v">412</div></div>
+          <div class="stat"><div class="k">Ads skipped</div><div class="v">2,318</div></div>
+          <div class="stat"><div class="k">Time given back</div><div class="v"><span>61</span> hours</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Coming soon to the App Store.</h2>
+      <p>Unroll is in the final stretch. Check back here for launch news.</p>
+      <div class="store" aria-label="Coming soon on the App Store">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.17-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.27-.87-2.29-3.46zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+        <span><small>Coming soon on the</small>App Store</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer>
+      <span>&copy; <span class="y">2026</span> Unroll. Made independently by <a href="/">Jeff Peters</a>.</span>
+      <span style="display:flex;gap:20px"><a href="/projects/unroll/support/">Support</a><a href="/projects/unroll/privacy/">Privacy</a><a href="/">jpeters.me</a></span>
+    </footer>
+  </div>
+
+  <script>
+    // Decorative waveform: show audio with two greyed-out ad breaks
+    (function () {
+      var el = document.getElementById('bars');
+      var n = 72, ads = [[14, 21], [44, 52]];
+      for (var i = 0; i < n; i++) {
+        var b = document.createElement('i');
+        var h = 18 + Math.abs(Math.sin(i * 1.7) * 50 + Math.cos(i * 0.6) * 30);
+        b.style.height = Math.min(100, h) + '%';
+        if (ads.some(function (r) { return i >= r[0] && i <= r[1]; })) b.className = 'ad';
+        el.appendChild(b);
+      }
+      document.querySelectorAll('.y').forEach(function (s) { s.textContent = new Date().getFullYear(); });
+    })();
+  </script>
+</body>
+</html>
