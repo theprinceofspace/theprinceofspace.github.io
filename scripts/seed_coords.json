@@ -1,0 +1,602 @@
+{
+"Addison": [
+33.0,
+-96.8
+],
+"Alexandria": [
+38.8,
+-77.0
+],
+"Amsterdam": [
+52.4,
+4.9
+],
+"Ann Arbor": [
+42.3,
+-83.7
+],
+"Antigua": [
+17.1,
+-61.8
+],
+"Arlington": [
+38.9,
+-77.1
+],
+"Asheville": [
+35.6,
+-82.6
+],
+"Athens": [
+38.0,
+23.7
+],
+"Atlanta": [
+33.7,
+-84.4
+],
+"Baltimore": [
+39.3,
+-76.6
+],
+"Barbados": [
+13.2,
+-59.5
+],
+"Barboursville": [
+38.4,
+-82.3
+],
+"Barcelona": [
+41.4,
+2.2
+],
+"Bath": [
+51.4,
+-2.4
+],
+"Beauvoir": [
+48.6,
+-1.5
+],
+"Beckley": [
+37.8,
+-81.2
+],
+"Belfast": [
+54.6,
+-5.9
+],
+"Bloomfield Hills": [
+42.6,
+-83.2
+],
+"Boston": [
+42.4,
+-71.1
+],
+"Boyne Falls": [
+45.2,
+-84.9
+],
+"Brussels": [
+50.9,
+4.4
+],
+"Buenos Aires": [
+-34.6,
+-58.4
+],
+"Cabo San Lucas": [
+22.9,
+-109.9
+],
+"Cafayate": [
+-26.1,
+-66.0
+],
+"Cagnes-sur-Mer": [
+43.7,
+7.1
+],
+"Calala Island": [
+12.3,
+-83.1
+],
+"Cascais": [
+38.7,
+-9.4
+],
+"Chapel Hill": [
+35.9,
+-79.1
+],
+"Charleston": [
+38.3,
+-81.6
+],
+"Charleston-South Carolina": [
+32.8,
+-79.9
+],
+"Charleston-West Virginia": [
+38.3,
+-81.6
+],
+"Chicago": [
+41.9,
+-87.6
+],
+"Christiansburg": [
+37.1,
+-80.4
+],
+"Columbus": [
+40.0,
+-83.0
+],
+"Costa Mujeres": [
+21.2,
+-86.8
+],
+"Cozumel": [
+20.4,
+-86.9
+],
+"Cushendun": [
+55.1,
+-6.0
+],
+"Córdoba": [
+37.9,
+-4.8
+],
+"Davison": [
+43.0,
+-83.5
+],
+"Denver": [
+39.7,
+-105.0
+],
+"Detroit": [
+42.3,
+-83.0
+],
+"Doolin": [
+53.0,
+-9.4
+],
+"Dubai": [
+25.2,
+55.3
+],
+"Dublin": [
+53.3,
+-6.3
+],
+"Durham": [
+36.0,
+-78.9
+],
+"Elkton": [
+38.4,
+-78.6
+],
+"Flagstaff": [
+35.2,
+-111.7
+],
+"Flint": [
+43.0,
+-83.7
+],
+"Florence": [
+43.8,
+11.3
+],
+"Forks": [
+48.0,
+-124.4
+],
+"Fort Worth": [
+32.8,
+-97.3
+],
+"French Lick": [
+38.5,
+-86.6
+],
+"Galway": [
+53.3,
+-9.1
+],
+"Gatlinburg": [
+35.7,
+-83.5
+],
+"Gettysburg": [
+39.8,
+-77.2
+],
+"Granada": [
+37.2,
+-3.6
+],
+"Grand Canyon Village": [
+36.1,
+-112.1
+],
+"Grand Cayman": [
+19.3,
+-81.3
+],
+"Hana": [
+20.8,
+-156.0
+],
+"Harpers Ferry": [
+39.3,
+-77.7
+],
+"Harrisonburg": [
+38.4,
+-78.9
+],
+"Honolulu": [
+21.3,
+-157.9
+],
+"Kailua": [
+21.4,
+-157.7
+],
+"Key West": [
+24.6,
+-81.8
+],
+"Kihei": [
+20.8,
+-156.4
+],
+"Killarney": [
+52.1,
+-9.5
+],
+"Kyoto": [
+35.0,
+135.8
+],
+"Labadee": [
+19.8,
+-72.3
+],
+"Lake Orion": [
+42.8,
+-83.2
+],
+"Lansing": [
+42.7,
+-84.6
+],
+"Las Vegas": [
+36.2,
+-115.1
+],
+"Lisbon": [
+38.7,
+-9.1
+],
+"London": [
+51.5,
+-0.1
+],
+"Lucerne": [
+47.1,
+8.3
+],
+"Madrid": [
+40.4,
+-3.7
+],
+"Mahahual": [
+18.7,
+-87.7
+],
+"Mahogany Bay": [
+16.4,
+-86.5
+],
+"Managua": [
+12.1,
+-86.3
+],
+"Mazatlan": [
+23.2,
+-106.4
+],
+"Mexico City": [
+19.4,
+-99.1
+],
+"Miami": [
+25.8,
+-80.2
+],
+"Monaco": [
+43.7,
+7.4
+],
+"Montreal": [
+45.5,
+-73.6
+],
+"Montreux": [
+46.4,
+6.9
+],
+"Munich": [
+48.1,
+11.6
+],
+"Naples": [
+40.9,
+14.3
+],
+"Nellysford": [
+37.9,
+-78.9
+],
+"New Orleans": [
+30.0,
+-90.1
+],
+"New York": [
+40.7,
+-74.0
+],
+"New York City": [
+40.7,
+-74.0
+],
+"Niagara Falls": [
+43.1,
+-79.1
+],
+"Oak Park": [
+42.5,
+-83.2
+],
+"Ocean View": [
+38.5,
+-75.1
+],
+"Ocho Rios": [
+18.4,
+-77.1
+],
+"Orlando": [
+28.5,
+-81.4
+],
+"Page": [
+36.9,
+-111.5
+],
+"Palm Desert": [
+33.7,
+-116.4
+],
+"Palm Springs": [
+33.8,
+-116.5
+],
+"Panama City": [
+9.0,
+-79.5
+],
+"Paris": [
+48.9,
+2.4
+],
+"Philadelphia": [
+40.0,
+-75.2
+],
+"Pittsburgh": [
+40.4,
+-80.0
+],
+"Playa Conchal": [
+10.4,
+-85.8
+],
+"Playa Del Carmen": [
+20.6,
+-87.1
+],
+"Playa Penca": [
+10.4,
+-85.8
+],
+"Port Angeles": [
+48.1,
+-123.4
+],
+"Porto": [
+41.2,
+-8.6
+],
+"Puerto Iguazú": [
+-25.6,
+-54.6
+],
+"Raleigh": [
+35.8,
+-78.6
+],
+"Rancho Mirage": [
+33.7,
+-116.4
+],
+"Reykjavík": [
+64.1,
+-21.9
+],
+"Richmond": [
+37.5,
+-77.4
+],
+"Ridgeway": [
+36.6,
+-79.9
+],
+"Roanoke": [
+37.3,
+-79.9
+],
+"Rome": [
+41.9,
+12.5
+],
+"Royal Oak": [
+42.5,
+-83.1
+],
+"Saint Lucia": [
+13.9,
+-61.0
+],
+"Salt Lake City": [
+40.8,
+-111.9
+],
+"Salzburg": [
+47.8,
+13.1
+],
+"San Diego": [
+32.7,
+-117.2
+],
+"San Francisco": [
+37.8,
+-122.4
+],
+"San Juan": [
+18.5,
+-66.1
+],
+"Sandbridge": [
+36.7,
+-75.9
+],
+"Santorini": [
+36.4,
+25.5
+],
+"Seattle": [
+47.6,
+-122.3
+],
+"Sedona": [
+34.9,
+-111.8
+],
+"Selfoss": [
+63.9,
+-21.0
+],
+"Seville": [
+37.4,
+-6.0
+],
+"Shannon": [
+52.7,
+-8.9
+],
+"Sint Maarten": [
+18.0,
+-63.1
+],
+"Skógar": [
+63.5,
+-19.5
+],
+"Sorrento": [
+40.6,
+14.4
+],
+"St. Thomas": [
+18.3,
+-64.9
+],
+"Tallassee": [
+35.5,
+-84.1
+],
+"Timberville": [
+38.6,
+-78.8
+],
+"Tokyo": [
+35.7,
+139.7
+],
+"Tours": [
+47.4,
+0.7
+],
+"Traverse City": [
+44.8,
+-85.6
+],
+"Twentynine Palms": [
+34.1,
+-116.1
+],
+"Vatican City": [
+41.9,
+12.5
+],
+"Venice": [
+45.4,
+12.3
+],
+"Vernon": [
+42.4,
+-83.4
+],
+"Versailles": [
+38.1,
+-84.7
+],
+"Virginia Beach": [
+36.9,
+-76.0
+],
+"Wailea": [
+20.7,
+-156.4
+],
+"Wailua": [
+22.1,
+-159.3
+],
+"Washington": [
+38.9,
+-77.0
+],
+"Waterford Township": [
+42.7,
+-83.4
+],
+"Wengen": [
+46.6,
+7.9
+],
+"Zürich": [
+47.4,
+8.5
+]
+}

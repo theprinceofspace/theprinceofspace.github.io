@@ -1,0 +1,43 @@
+# Refreshes the homepage travel map from the travel Google Sheet once a day.
+# Needs a repository secret named TRAVEL_CSV_URL holding the sheet's
+# published CSV link (Settings > Secrets and variables > Actions).
+name: Update travel map
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # daily, around 4-5 am Eastern
+  workflow_dispatch:        # "Run workflow" button for an immediate refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: travel-map
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build travel data
+        env:
+          TRAVEL_CSV_URL: ${{ secrets.TRAVEL_CSV_URL }}
+        run: python3 scripts/build_travel.py
+
+      - name: Commit if anything changed
+        run: |
+          git add data/travel.json data/geocache.json 2>/dev/null || git add data/travel.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898900+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update travel map"
+            git push
+          fi
