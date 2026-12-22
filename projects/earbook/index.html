@@ -191,11 +191,20 @@ a{color:inherit}
 .eb-binder-art{--eb-bg:#121212;--eb-bg2:#1b1b1b;--eb-ink:#f2f2f2;--eb-dim:#8f8c86;--eb-line:#f2f2f221;--eb-accent:#f0a830;--eb-fill:#f0a830;--eb-fill-fg:#1d1404;background:#1b1b1b;color:#f2f2f2;border-radius:16px;padding:clamp(16px,2.4vw,26px);box-shadow:0 20px 50px #0000004d}
 .eb-binder-art .eb-flow{margin-top:0}
 @media (width<=860px){.eb-binder{grid-template-columns:1fr}}
+
+.eb-car-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1.5px solid var(--eb-line);background:var(--eb-bg2);margin-bottom:16px}
+.eb-car-tabs button{appearance:none;border:0;background:transparent;color:var(--eb-muted);font:600 14px/1 var(--eb-display);padding:9px 16px;border-radius:999px;cursor:pointer}
+.eb-car-tabs button[aria-pressed=true]{background:var(--eb-fill);color:var(--eb-fill-fg)}
+.eb-car-stage{position:relative;aspect-ratio:16/10}
+.eb-car-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.eb-car-stage img.on{opacity:1}
+.eb-car-cap{color:var(--eb-muted);margin-top:14px;font-size:14.5px;min-height:2.9em;max-width:70ch}
+@media (prefers-reduced-motion:reduce){.eb-car-stage img{transition:none}}
 </style>
 </head>
 <body>
 <main><div class="eb-page">
-<nav class="eb-nav" aria-label="Earbook sections"><a href="#top" class="eb-brand" aria-label="Earbook home"><img src="/projects/earbook/img/app-icon-168.png" alt="" width="30" height="30"><strong>Earbook</strong></a><span class="eb-nav-links"><a href="#app">The app</a><a href="#how">How it works</a><a href="#perks">What you get</a><a href="#install">Install</a><a href="#binder">Binder</a><a class="eb-nav-cta" href="https://github.com/theprinceofspace/earbook">GitHub</a></span></nav>
+<nav class="eb-nav" aria-label="Earbook sections"><a href="#top" class="eb-brand" aria-label="Earbook home"><img src="/projects/earbook/img/app-icon-168.png" alt="" width="30" height="30"><strong>Earbook</strong></a><span class="eb-nav-links"><a href="#how">How it works</a><a href="#perks">What you get</a><a href="#install">Install</a><a href="#binder">Binder</a><a class="eb-nav-cta" href="https://github.com/theprinceofspace/earbook">GitHub</a></span></nav>
 
 <section id="top" class="eb-hero" aria-labelledby="eb-title">
 <p class="eb-label">Free · Open source · Self-hosted</p>
@@ -203,17 +212,16 @@ a{color:inherit}
 <p class="eb-lede">Earbook turns the audiobooks and ebooks on your own server into a library you'll actually enjoy browsing. Everyone in your household gets their own private podcast feed, so you listen in the app you already use.</p>
 <div class="eb-actions"><a class="eb-btn eb-btn-play" href="https://github.com/theprinceofspace/earbook">Get it on GitHub</a><a class="eb-btn eb-btn-line" href="#how">How it works</a></div>
 <figure class="eb-phone eb-hero-phone"><img src="/projects/earbook/img/phone-home.webp" alt="Earbook's home page on a phone: the latest addition and recently added books." width="602" height="1302"></figure>
-<div class="eb-browser eb-hero-shot"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>books.example.com</span></div><img src="/projects/earbook/img/home.webp" alt="Earbook's home page in dark mode: the latest addition, a row of recently added books with covers, the podcast feed link and library stats." width="1600" height="1000"></div>
-</section>
-
-
-<section id="app" class="eb-section" aria-labelledby="eb-app-title">
-<header class="eb-head"><p class="eb-label">The app</p><h2 id="eb-app-title">A shelf, <em>not a file list.</em></h2><p>Covers front and center, search that finds titles, authors and series, and a page for every book. It looks good on a laptop and works just as well on your phone.</p></header>
-<div class="eb-shots">
-<figure class="eb-shot"><div class="eb-browser"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Library</span></div><img src="/projects/earbook/img/library-light.webp" alt="Earbook's library in light mode: a grid of book covers with a search box and filters for audiobooks and ebooks." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>The library, in light mode. A small badge on each cover tells audiobooks from ebooks.</figcaption></figure>
-<figure class="eb-phone"><img src="/projects/earbook/img/phone-library.webp" alt="Earbook's library on a phone in dark mode, showing a grid of covers." width="602" height="1302" loading="lazy" decoding="async"><figcaption>On your phone.</figcaption></figure>
+<div class="eb-hero-shot eb-car" aria-roledescription="carousel" aria-label="Earbook screenshots">
+<div class="eb-car-tabs" role="group" aria-label="Choose a screenshot"><button type="button" aria-pressed="true" data-i="0">Home</button><button type="button" aria-pressed="false" data-i="1">Library</button><button type="button" aria-pressed="false" data-i="2">Book details</button></div>
+<div class="eb-browser"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="eb-car-url">books.example.com</span></div>
+<div class="eb-car-stage">
+<img class="on" src="/projects/earbook/img/home.webp" alt="Earbook's home page in dark mode: the latest addition, recently added books with covers, the podcast feed link and library stats." width="1600" height="1000" data-url="books.example.com" data-cap="Home: the newest book, everything added lately, and your own feed link. It looks just as good on your phone.">
+<img src="/projects/earbook/img/library-light.webp" alt="Earbook's library in light mode: a grid of covers with a search box and filters for audiobooks and ebooks." width="1600" height="1000" loading="lazy" data-url="books.example.com/library" data-cap="The library, here in light mode. Search titles, authors and series; a small badge on each cover tells audiobooks from ebooks.">
+<img src="/projects/earbook/img/details.webp" alt="A book's details in Earbook: cover, title, author, length, a description and a Download button." width="1600" height="1000" loading="lazy" data-url="books.example.com/library" data-cap="Every book gets a cover and a description, even when the file didn't come with one.">
+</div></div>
+<p class="eb-car-cap" aria-live="polite">Home: the newest book, everything added lately, and your own feed link. It looks just as good on your phone.</p>
 </div>
-<figure class="eb-shot" style="margin-top:34px;max-width:900px"><div class="eb-browser"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Book details</span></div><img src="/projects/earbook/img/details.webp" alt="A book's details in Earbook: large cover, title, author, length, a description and a Download button." width="1400" height="615" loading="lazy" decoding="async"></div><figcaption>Every book gets a cover and a description, even when the file didn't come with one.</figcaption></figure>
 </section>
 
 <section id="how" class="eb-section" aria-labelledby="eb-how-title">
@@ -270,6 +278,24 @@ a{color:inherit}
 
 <footer class="eb-foot"><span>&copy; <span class="y">2026</span> Earbook. Made independently by <a href="/">Jeff Peters</a>.</span><nav aria-label="Earbook links"><a href="https://github.com/theprinceofspace/earbook">GitHub</a><a href="https://github.com/theprinceofspace/binder">Binder</a><a href="mailto:hello@jpeters.me">Contact</a></nav></footer>
 </div></main>
+<script>(() => {
+  const car = document.querySelector('.eb-car'); if (!car) return;
+  const imgs = [...car.querySelectorAll('.eb-car-stage img')], tabs = [...car.querySelectorAll('.eb-car-tabs button')];
+  const cap = car.querySelector('.eb-car-cap'), url = car.querySelector('.eb-car-url');
+  let i = 0, timer = null, stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = n => {
+    i = (n + imgs.length) % imgs.length;
+    imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+    tabs.forEach((t, k) => t.setAttribute('aria-pressed', k === i));
+    cap.textContent = imgs[i].dataset.cap; url.textContent = imgs[i].dataset.url;
+  };
+  const play = () => { if (!stopped && !timer) timer = setInterval(() => show(i + 1), 6000); };
+  const pause = () => { clearInterval(timer); timer = null; };
+  tabs.forEach((t, k) => t.addEventListener('click', () => { stopped = true; pause(); show(k); }));
+  car.addEventListener('mouseenter', pause); car.addEventListener('mouseleave', play);
+  car.addEventListener('focusin', pause); car.addEventListener('focusout', play);
+  play();
+})();</script>
 <script>document.querySelectorAll('.y').forEach(function(s){s.textContent=new Date().getFullYear();});</script>
 </body>
 </html>
