@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earbook · Your audiobooks, in any podcast app</title>
+<meta name="description" content="Earbook is a free, open-source library for your own audiobooks and ebooks. Everyone in your household gets a private podcast feed, so you listen in the app you already use.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jeff Peters">
+<meta property="og:title" content="Earbook: your audiobooks, in any podcast app">
+<meta property="og:description" content="A free, open-source, self-hosted library for your audiobooks and ebooks, with a private podcast feed for everyone in your household.">
+<meta property="og:url" content="https://jpeters.me/projects/earbook/">
+<meta property="og:image" content="https://jpeters.me/projects/earbook/og-earbook.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Earbook logo with the headline: your audiobooks, in any podcast app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Earbook: your audiobooks, in any podcast app">
+<meta name="twitter:description" content="A free, open-source, self-hosted library for your audiobooks and ebooks, with a private podcast feed for everyone in your household.">
+<meta name="twitter:image" content="https://jpeters.me/projects/earbook/og-earbook.png">
+<link rel="canonical" href="https://jpeters.me/projects/earbook/">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/projects/earbook/favicon-32.png">
+<link rel="apple-touch-icon" href="/projects/earbook/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<script>(() => {
+  try { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  catch { document.documentElement.dataset.theme = 'dark'; }
+  const sbw = () => document.documentElement.style.setProperty('--sbw', Math.max(0, innerWidth - document.documentElement.clientWidth) + 'px');
+  sbw(); addEventListener('resize', sbw, { passive: true }); addEventListener('load', sbw, { once: true });
+})();</script>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("/assets/fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--body-pad:20px;--page-zoom:1;--vw:calc(100vw - var(--sbw,0px));color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+@media (width<=600px){:root{--body-pad:16px}}
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding-inline:var(--body-pad);overflow-x:hidden;background:#121212}
+:root[data-theme=light] body{background:#f6f5f2}
+h1,h2,h3,p,ol,figure{margin:0}
+ol{padding:0}
+img{max-width:100%;height:auto}
+a{color:inherit}
+.eb-page a{text-decoration:none}
+.eb-perks a,.eb-beta p a,.eb-mode p a,.eb-head p a{text-decoration:underline;text-underline-offset:3px}
+@media (width<=600px){.eb-nav-links a:not(.eb-nav-cta){display:none}}
+.eb-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:8px;padding-top:28px;border-top:1.5px solid var(--eb-line);color:var(--eb-dim);font:500 13px/1.5 var(--eb-mono)}
+.eb-foot nav{display:flex;flex-wrap:wrap;gap:18px}
+.eb-foot a{color:var(--eb-dim);text-decoration:none}
+.eb-foot a:hover{color:var(--eb-ink)}
+.eb-page{--eb-bg:#121212;--eb-bg2:#1b1b1b;--eb-ink:#f2f2f2;--eb-muted:#bdbab4;--eb-dim:#8f8c86;--eb-line:#f2f2f221;--eb-accent:#f0a830;--eb-fill:#f0a830;--eb-fill-fg:#1d1404;--eb-ad:#f0a830;--eb-display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;--eb-mono:"JetBrains Mono", ui-monospace, monospace;isolation:isolate;margin-inline:calc(-1 * var(--body-pad));padding-inline:var(--body-pad);background:var(--eb-bg);color:var(--eb-ink);font-family:var(--eb-display);padding-bottom:56px;font-size:16px;line-height:1.55;position:relative;overflow:clip}
+:root[data-theme=light] .eb-page{--eb-bg:#f6f5f2;--eb-bg2:#fff;--eb-ink:#171717;--eb-muted:#4d4a44;--eb-dim:#66625b;--eb-line:#17171724;--eb-accent:#a8680a;--eb-fill:#f0a830;--eb-ad:#a8680a;--eb-fill-fg:#1d1404}
+@media (width>=901px){.eb-page{width:calc(var(--vw) / var(--page-zoom));margin-inline:calc((var(--vw) / var(--page-zoom) - 100%) / -2);padding-inline:max(20px, calc((var(--vw) / var(--page-zoom) - 1120px) / 2))}}
+.eb-page a{color:inherit}
+.eb-page :where(a,button):focus-visible{outline:2px solid var(--eb-accent);outline-offset:3px}
+.eb-nav{border-bottom:0;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin:0;padding:18px 0;display:flex}
+.eb-brand{align-items:center;gap:9px;display:inline-flex}
+.eb-brand strong{letter-spacing:-.04em;font-size:22px;font-weight:800}
+.eb-brand img{box-shadow:0 0 0 1px var(--eb-line);border-radius:7px}
+.eb-nav-links{flex-wrap:wrap;align-items:center;gap:6px 22px;font-size:14px;font-weight:500;display:flex}
+.eb-nav-links a{color:var(--eb-muted)}
+.eb-nav-links a:hover{color:var(--eb-accent)}
+.eb-page .eb-nav-cta{border:1.5px solid var(--eb-accent);color:var(--eb-accent);border-radius:999px;padding:5px 15px}
+.eb-label{color:var(--eb-accent);font:500 11px/1.4 var(--eb-mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.eb-page h1,.eb-page h2{letter-spacing:-.045em;text-wrap:balance;font-weight:800}
+.eb-page :is(h1,h2) em{color:var(--eb-accent);font-style:normal}
+.eb-page h1{max-width:15ch;font-size:clamp(44px,5.2vw,82px);line-height:.95}
+.eb-page h2{font-size:clamp(32px,3.5vw,54px);line-height:1}
+.eb-page h3{letter-spacing:-.025em;font-size:21px;font-weight:700;line-height:1.15}
+.eb-hero{padding-block:clamp(40px,5vw,72px) clamp(36px,4vw,56px)}
+.eb-lede{max-width:52ch;color:var(--eb-muted);margin-top:24px;font-size:18px}
+.eb-actions{flex-wrap:wrap;gap:12px;margin-top:28px;display:flex}
+.eb-btn{letter-spacing:-.01em;border:2px solid #0000;border-radius:999px;align-items:center;gap:10px;min-height:50px;padding:0 24px;font-size:15.5px;font-weight:700;transition:transform .16s,box-shadow .16s;display:inline-flex}
+.eb-page .eb-btn-play,.eb-page .eb-btn-play:hover{background:var(--eb-fill);color:var(--eb-fill-fg)}
+
+.eb-page .eb-btn-play:hover{box-shadow:0 10px 30px color-mix(in srgb, var(--eb-fill) 35%, transparent);transform:translateY(-2px)}
+.eb-btn-line{border-color:var(--eb-line);font-weight:600}
+.eb-page .eb-btn-line:hover{border-color:var(--eb-accent);color:var(--eb-ink)}
+.eb-deck{border:1.5px solid var(--eb-line);background:var(--eb-bg2);border-radius:22px;gap:14px;margin-top:clamp(40px,5vw,64px);padding:clamp(14px,2vw,22px);display:grid}
+.eb-track-name{color:var(--eb-dim);font:500 10.5px/1.4 var(--eb-mono);letter-spacing:.12em;text-transform:uppercase;justify-content:space-between;gap:12px;margin-bottom:8px;display:flex}
+.eb-track-cut .eb-track-name span:first-child{color:var(--eb-accent)}
+.eb-wave{gap:3px;height:clamp(64px,8vw,104px);display:flex;position:relative}
+.eb-seg{flex:1 1 0;align-items:center;gap:3px;min-width:0;display:flex;position:relative}
+.eb-seg i{background:var(--eb-dim);border-radius:999px;flex:1 1 0;min-width:1px}
+.eb-track-cut .eb-seg i{background:var(--eb-accent)}
+.eb-track-cut .eb-seg+.eb-seg{border-left:1.5px dashed var(--eb-line);margin-left:5px;padding-left:8px}
+.eb-seg-ad{background:repeating-linear-gradient(-45deg, color-mix(in srgb, var(--eb-ad) 22%, transparent) 0 6px, transparent 6px 12px);outline:1.5px dashed var(--eb-ad);outline-offset:1px;border-radius:8px}
+.eb-seg-ad i{background:var(--eb-ad);opacity:.55}
+.eb-seg-ad b{z-index:1;background:var(--eb-ad);color:var(--eb-bg);font:700 10px/1.2 var(--eb-mono);letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:3px 9px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)rotate(-6deg)}
+.eb-playhead{z-index:2;background:var(--eb-ink);width:2px;box-shadow:0 0 0 3px color-mix(in srgb, var(--eb-ink) 18%, transparent);border-radius:2px;position:absolute;top:-6px;bottom:-6px;left:34%}
+@media (prefers-reduced-motion:no-preference){.eb-playhead{animation:14s linear infinite eb-play}@keyframes eb-play{0%{left:0}to{left:100%}}.eb-wave i{transform-origin:50%;animation:.7s cubic-bezier(.2,.8,.2,1) both eb-grow}@keyframes eb-grow{0%{opacity:0;transform:scaleY(.1)}}}
+.eb-ticker{margin-inline:calc(-1 * var(--body-pad));border-block:1.5px solid var(--eb-line);color:var(--eb-dim);font:500 12.5px/1.4 var(--eb-mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding-block:14px;overflow:hidden}
+.eb-ticker>div{gap:44px;padding-left:44px;display:inline-flex}
+.eb-ticker s{text-decoration-color:var(--eb-ad);text-decoration-thickness:2px}
+@media (prefers-reduced-motion:no-preference){.eb-ticker>div{animation:46s linear infinite eb-roll}@keyframes eb-roll{to{transform:translate(-50%)}}}
+.eb-section{padding-block:clamp(60px,7vw,104px)}
+.eb-section+.eb-section{background:repeating-linear-gradient(90deg, var(--eb-line) 0 1.5px, transparent 1.5px 12px) top left / 100% 9px no-repeat;border-top:0}
+.eb-head{max-width:760px;margin-bottom:40px}
+.eb-head>p:last-child,.eb-beta p:not(.eb-label):not(.eb-small){max-width:58ch;color:var(--eb-muted);margin-top:18px;font-size:17px}
+.eb-chain{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;list-style:none;display:grid}
+.eb-chain li{border:1.5px solid var(--eb-line);background:var(--eb-bg2);border-radius:18px;padding:20px 20px 24px;position:relative}
+.eb-chain li:last-child{border-color:var(--eb-accent)}
+.eb-unit-name{color:var(--eb-accent);font:500 10.5px/1.4 var(--eb-mono);letter-spacing:.12em;text-transform:uppercase;align-items:center;gap:8px;margin-bottom:30px;display:flex}
+.eb-unit-name i{background:var(--eb-accent);width:8px;height:8px;box-shadow:0 0 10px var(--eb-accent);border-radius:50%}
+.eb-chain h3{margin-bottom:8px}
+.eb-chain p{color:var(--eb-muted);font-size:15px}
+@media (width>=1300px){.eb-chain li+li:before{content:"";border-top:2px solid var(--eb-accent);width:16px;position:absolute;top:28px;left:-16px}}
+.eb-perks{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:34px 40px;display:grid}
+.eb-perks article{border-top:4px solid var(--eb-accent);padding-top:18px}
+.eb-perks h3{margin-bottom:8px;font-size:24px}
+.eb-perks p{color:var(--eb-muted)}
+.eb-modes{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;display:grid}
+.eb-mode{border:1.5px solid var(--eb-line);background:var(--eb-bg2);border-radius:22px;padding:clamp(22px,3vw,34px)}
+.eb-mode-b{background:var(--eb-fill);color:var(--eb-fill-fg);border-color:#0000}
+.eb-mode h3{letter-spacing:-.04em;margin-bottom:12px;font-size:clamp(24px,2.4vw,32px);font-weight:800;line-height:1.05}
+.eb-mode p:not(.eb-label){color:var(--eb-muted)}
+.eb-mode-b .eb-label,.eb-mode-b p:not(.eb-label){color:var(--eb-fill-fg)}
+.eb-small{opacity:.85;margin-top:14px;font-size:13.5px}
+.eb-page .eb-beta .eb-small{color:var(--eb-dim)}
+.eb-phones{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));place-items:start center;gap:34px 28px;display:grid}
+.eb-phone{width:100%;max-width:290px}
+.eb-phone img{width:100%;height:auto;box-shadow:0 0 0 1px var(--eb-line), 0 30px 60px #0006;border:7px solid #05080f;border-radius:42px;display:block}
+.eb-phone figcaption{color:var(--eb-muted);text-align:center;margin-top:16px;font-size:14.5px;line-height:1.45}
+@media (width>=760px){.eb-phone:nth-child(2){margin-top:44px}}
+.eb-beta{grid-template-columns:minmax(0,1fr);place-items:end start;gap:28px 44px;display:grid}
+@media (width>=1100px){.eb-beta{grid-template-columns:minmax(0,1fr) auto}.eb-beta-icon{grid-column:1/-1}}
+.eb-beta-icon{box-shadow:0 0 0 1px var(--eb-line), 0 18px 40px #00000059;border-radius:19px}
+@media (width<=560px){.eb-wave,.eb-seg{gap:1.5px}.eb-nav-links{gap:6px 16px;font-size:13px}.eb-lede{font-size:17px}.eb-seg-ad b{padding:2px 6px;font-size:9px}}
+
+.eb-browser{border:1.5px solid var(--eb-line);background:var(--eb-bg2);border-radius:16px;overflow:hidden;box-shadow:0 30px 70px #0000004d}
+.eb-browser-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1.5px solid var(--eb-line)}
+.eb-browser-bar i{width:10px;height:10px;border-radius:50%;background:var(--eb-line)}
+.eb-browser-bar span{margin-left:10px;color:var(--eb-dim);font:500 11.5px/1 var(--eb-mono);letter-spacing:.02em}
+.eb-browser img{display:block;width:100%;height:auto}
+.eb-hero-shot{margin-top:clamp(40px,5vw,64px)}
+.eb-hero-phone{display:none;margin-top:40px}
+@media (width<=600px){.eb-hero-shot{display:none}.eb-hero-phone{display:block}.eb-hero-phone img{margin-inline:auto}}
+.eb-shots{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (width<=760px){.eb-shots{grid-template-columns:1fr}}
+.eb-shots figcaption,.eb-shot figcaption{color:var(--eb-muted);margin-top:14px;font-size:14.5px;line-height:1.45}
+.eb-phone img{width:100%;max-width:290px;height:auto;box-shadow:0 0 0 1px var(--eb-line), 0 30px 60px #0006;border:7px solid #05080f;border-radius:42px;display:block}
+.eb-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px;margin-top:34px}
+.eb-code{background:#0b0b0b;color:#e8e6e1;border-radius:14px;padding:18px 20px;font:500 13.5px/1.75 var(--eb-mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:18px;border:1.5px solid #ffffff14}
+.eb-code b{color:#f0a830;font-weight:500}
+.eb-mode-b .eb-code{background:#1d1404;color:#fbe7c0}
+.eb-feed{display:grid;gap:8px;margin-top:22px}
+.eb-ep{display:flex;gap:12px;align-items:center;background:var(--eb-bg);border:1.5px solid var(--eb-line);border-radius:12px;padding:9px}
+.eb-ep b{display:block;font-size:14.5px}
+.eb-ep span{color:var(--eb-dim);font:500 11px/1.4 var(--eb-mono);letter-spacing:.04em}
+.eb-ep i{width:42px;height:42px;border-radius:7px;flex:none}
+</style>
+</head>
+<body>
+<main><div class="eb-page">
+<nav class="eb-nav" aria-label="Earbook sections"><a href="#top" class="eb-brand" aria-label="Earbook home"><img src="/projects/earbook/img/app-icon-168.png" alt="" width="30" height="30"><strong>Earbook</strong></a><span class="eb-nav-links"><a href="#app">The app</a><a href="#how">How it works</a><a href="#perks">What you get</a><a href="#install">Install</a><a href="#binder">Binder</a><a class="eb-nav-cta" href="https://github.com/theprinceofspace/earbook">GitHub</a></span></nav>
+
+<section id="top" class="eb-hero" aria-labelledby="eb-title">
+<p class="eb-label">Free · Open source · Self-hosted</p>
+<h1 id="eb-title">Your audiobooks, <em>in any podcast app.</em></h1>
+<p class="eb-lede">Earbook turns the audiobooks and ebooks on your own server into a library you'll actually enjoy browsing. Everyone in your household gets their own private podcast feed, so you listen in the app you already use.</p>
+<div class="eb-actions"><a class="eb-btn eb-btn-play" href="https://github.com/theprinceofspace/earbook">Get it on GitHub</a><a class="eb-btn eb-btn-line" href="#how">How it works</a></div>
+<figure class="eb-phone eb-hero-phone"><img src="/projects/earbook/img/phone-home.webp" alt="Earbook's home page on a phone: the latest addition and recently added books." width="602" height="1302"></figure>
+<div class="eb-browser eb-hero-shot"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>books.example.com</span></div><img src="/projects/earbook/img/home.webp" alt="Earbook's home page in dark mode: the latest addition, a row of recently added books with covers, the podcast feed link and library stats." width="1600" height="1000"></div>
+</section>
+
+<div class="eb-ticker" aria-hidden="true"><div><span>M4B</span><span>MP3</span><span>EPUB</span><span>Apple Podcasts</span><span>Overcast</span><span>Pocket Casts</span><span>Send to Kindle</span><span>Light and dark</span><span>Docker</span><span>Synology</span><span>M4B</span><span>MP3</span><span>EPUB</span><span>Apple Podcasts</span><span>Overcast</span><span>Pocket Casts</span><span>Send to Kindle</span><span>Light and dark</span><span>Docker</span><span>Synology</span></div></div>
+
+<section id="app" class="eb-section" aria-labelledby="eb-app-title">
+<header class="eb-head"><p class="eb-label">The app</p><h2 id="eb-app-title">A shelf, <em>not a file list.</em></h2><p>Covers front and center, search that finds titles, authors and series, and a page for every book. It looks good on a laptop and works just as well on your phone.</p></header>
+<div class="eb-shots">
+<figure class="eb-shot"><div class="eb-browser"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Library</span></div><img src="/projects/earbook/img/library-light.webp" alt="Earbook's library in light mode: a grid of book covers with a search box and filters for audiobooks and ebooks." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>The library, in light mode. A small badge on each cover tells audiobooks from ebooks.</figcaption></figure>
+<figure class="eb-phone"><img src="/projects/earbook/img/phone-library.webp" alt="Earbook's library on a phone in dark mode, showing a grid of covers." width="602" height="1302" loading="lazy" decoding="async"><figcaption>On your phone.</figcaption></figure>
+</div>
+<div class="eb-pair">
+<figure class="eb-shot"><div class="eb-browser"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Book details</span></div><img src="/projects/earbook/img/details.webp" alt="A book's details in Earbook: large cover, title, author, length, a description and a Download button." width="1400" height="615" loading="lazy" decoding="async"></div><figcaption>Every book gets a cover and a description, even when the file didn't come with one.</figcaption></figure>
+<figure class="eb-shot"><div class="eb-browser"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Settings · People</span></div><img src="/projects/earbook/img/people.webp" alt="Earbook's People settings: each person with when they were last active and how many books and places they downloaded from." width="1200" height="476" loading="lazy" decoding="async"></div><figcaption>Everyone gets their own sign-in and feed, and you can see who's using what.</figcaption></figure>
+</div>
+</section>
+
+<section id="how" class="eb-section" aria-labelledby="eb-how-title">
+<header class="eb-head"><p class="eb-label">How it works</p><h2 id="eb-how-title">Drop in a book. <em>It shows up in your podcast app.</em></h2><p>There's no app to install on your phone and nothing new to learn. Your podcast app does the playing; Earbook does the rest.</p></header>
+<ol class="eb-chain">
+<li><span class="eb-unit-name"><i aria-hidden="true"></i>01 · The folder</span><h3>Add books like you always have</h3><p>Earbook watches your audiobook and ebook folders and picks up new books within seconds.</p></li>
+<li><span class="eb-unit-name"><i aria-hidden="true"></i>02 · The shelf</span><h3>It fills in the gaps</h3><p>Missing cover or description? Earbook checks the file, the folder, then Open Library and Google Books. No luck anywhere, and it makes a clean title cover instead.</p></li>
+<li><span class="eb-unit-name"><i aria-hidden="true"></i>03 · The feed</span><h3>Everyone gets a private feed</h3><p>Each person has their own link. Every audiobook becomes an episode, newest first, with its cover, description and length.</p></li>
+<li><span class="eb-unit-name"><i aria-hidden="true"></i>04 · The app</span><h3>Listen where you already listen</h3><p>Apple Podcasts, Overcast, Pocket Casts or anything else that takes a feed link. Your place, speed and downloads work like any other show.</p></li>
+</ol>
+</section>
+
+<section id="perks" class="eb-section" aria-labelledby="eb-perks-title">
+<header class="eb-head"><p class="eb-label">What you get</p><h2 id="eb-perks-title">Everything a library needs. <em>Nothing it doesn't.</em></h2></header>
+<div class="eb-perks">
+<article><h3>Private feeds</h3><p>Every feed link is unique and can be reset in a click. Feeds ask podcast directories and search engines to leave them out, and a link that turns up in too many places pauses itself.</p></article>
+<article><h3>Your files stay put</h3><p>Earbook only reads your library. It never renames, moves or deletes a thing, so you can try it on the books you already have.</p></article>
+<article><h3>Send to Kindle</h3><p>Connect an email account you own and send any ebook to a Kindle in one tap. Earbook remembers each person's Kindle address.</p></article>
+<article><h3>Plays properly everywhere</h3><p>Earbook checks what each file really is and tells podcast apps the truth, so a mislabeled file still plays and long books stream and skip without a hitch.</p></article>
+<article><h3>Set up in the browser</h3><p>Create your account on the first visit. Library name, people, covers, email and limits all live in Settings, not in config files.</p></article>
+<article><h3>Free, for good</h3><p>Open source under the MIT license. No account with anyone, no subscription, nothing phoning home. It runs on your hardware and answers to you.</p></article>
+</div>
+</section>
+
+<section id="install" class="eb-section" aria-labelledby="eb-install-title">
+<header class="eb-head"><p class="eb-label">Install</p><h2 id="eb-install-title">Three commands. <em>One browser tab.</em></h2><p>Earbook runs in Docker on anything from a Synology NAS to a spare PC. Tell it where your books live and open it in your browser.</p></header>
+<div class="eb-modes">
+<article class="eb-mode"><p class="eb-label">Side A · Install</p><h3>Get it running</h3>
+<div class="eb-code"><b>curl</b> -L https://github.com/theprinceofspace/earbook/archive/refs/heads/master.tar.gz | tar xz --strip-components=1
+<b>cp</b> .env.example .env    <span style="opacity:.6"># set your two book folders</span>
+<b>docker compose</b> up -d --build</div>
+<p class="eb-small">Then open <code>http://your-server:5566</code> and create your account. Full instructions are in the <a href="https://github.com/theprinceofspace/earbook#readme">README</a>.</p></article>
+<article class="eb-mode"><p class="eb-label">Side B · Listen anywhere</p><h3>Take it outside your home</h3><p>To listen away from home, Earbook needs to be reachable from the internet, like any self-hosted app: forward the port, or put it behind your own domain. Synology's built-in reverse proxy does this with a free certificate.</p><p class="eb-small">Earbook warns you if your feed link only works at home, and tells you how to fix it.</p></article>
+</div>
+<p class="eb-small" style="margin-top:22px;color:var(--eb-dim)">Earbook is for books you own. Feeds are for you and your household.</p>
+</section>
+
+<section id="binder" class="eb-section" aria-labelledby="eb-binder-title">
+<div class="eb-modes">
+<article class="eb-mode eb-mode-b"><p class="eb-label">Works well with Binder</p><h3>Got a book in 40 pieces?</h3><p>Binder is Earbook's companion: it merges multipart audiobooks into a single M4B with a chapter for each part, checks the result, and cleans up the pieces. Earbook picks up the finished book within seconds, cover and all.</p>
+<div class="eb-actions"><a class="eb-btn eb-btn-line" style="border-color:#1d140455;color:#1d1404" href="https://github.com/theprinceofspace/binder">Binder on GitHub</a></div></article>
+<article class="eb-mode"><p class="eb-label">Together</p><h3>Folder in, feed out</h3>
+<div class="eb-feed" aria-label="Illustration: a book's 14 part files become one book, then an episode in your feed.">
+<div class="eb-ep"><i style="background:repeating-linear-gradient(90deg,var(--eb-line) 0 4px,transparent 4px 7px)"></i><div><b>Dracula, Part 01 to Part 14</b><span>14 files · Binder merges</span></div></div>
+<div class="eb-ep"><i style="background:#3d5c2a"></i><div><b>Dracula.m4b</b><span>1 file · 14 chapters · Earbook adds it</span></div></div>
+<div class="eb-ep" style="border-color:var(--eb-accent)"><i style="background:#3d5c2a"></i><div><b>Dracula</b><span>New episode · 15 hr 30 min</span></div></div>
+</div></article>
+</div>
+</section>
+
+<section class="eb-section" aria-labelledby="eb-get-title">
+<div class="eb-beta"><img class="eb-beta-icon" src="/projects/earbook/img/app-icon-168.png" alt="" width="84" height="84"><div><p class="eb-label">Get it</p><h2 id="eb-get-title">Your books, <em>your feed.</em></h2><p>Earbook is free and open source. Grab it on GitHub, point it at your library, and you'll be listening in a few minutes.</p></div><a class="eb-btn eb-btn-play" href="https://github.com/theprinceofspace/earbook">Get it on GitHub</a></div>
+</section>
+
+<footer class="eb-foot"><span>&copy; <span class="y">2026</span> Earbook. Made independently by <a href="/">Jeff Peters</a>.</span><nav aria-label="Earbook links"><a href="https://github.com/theprinceofspace/earbook">GitHub</a><a href="https://github.com/theprinceofspace/binder">Binder</a><a href="mailto:hello@jpeters.me">Contact</a></nav></footer>
+</div></main>
+<script>document.querySelectorAll('.y').forEach(function(s){s.textContent=new Date().getFullYear();});</script>
+</body>
+</html>
