@@ -150,6 +150,39 @@ a{color:inherit}
 .eb-ep b{display:block;font-size:14.5px}
 .eb-ep span{color:var(--eb-dim);font:500 11px/1.4 var(--eb-mono);letter-spacing:.04em}
 .eb-ep i{width:42px;height:42px;border-radius:7px;flex:none}
+
+.eb-flow{margin-top:22px;display:grid;gap:0}
+.eb-flow-name{display:flex;justify-content:space-between;gap:12px;color:var(--eb-dim);font:500 10.5px/1.4 var(--eb-mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.eb-flow-name span:first-child{color:var(--eb-ink);text-transform:none;letter-spacing:.02em}
+.eb-files{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.eb-file{position:relative;aspect-ratio:4/5;border-radius:5px;background:var(--eb-bg);border:1.5px solid var(--eb-line);display:grid;place-items:end center;padding-bottom:5px}
+.eb-file:before{content:"";position:absolute;top:-1.5px;right:-1.5px;width:30%;height:22%;background:linear-gradient(225deg,var(--eb-bg2) 50%,var(--eb-line) 50%);border-bottom-left-radius:3px}
+.eb-file:after{content:"";position:absolute;left:20%;right:20%;top:34%;height:22%;background:repeating-linear-gradient(90deg,var(--eb-dim) 0 2px,transparent 2px 4px);opacity:.5;border-radius:2px}
+.eb-file b{font:600 9.5px/1 var(--eb-mono);color:var(--eb-dim)}
+.eb-flow-arrow{display:flex;align-items:center;gap:10px;padding:10px 0 10px 18px;position:relative;color:var(--eb-accent);font:600 10.5px/1 var(--eb-mono);letter-spacing:.1em;text-transform:uppercase}
+.eb-flow-arrow:before{content:"";width:2px;height:28px;background:var(--eb-accent);border-radius:2px}
+.eb-flow-arrow:after{content:"";position:absolute;left:13px;bottom:7px;border:6px solid transparent;border-top:7px solid var(--eb-accent);border-bottom:0}
+.eb-flow-arrow span{border:1.5px solid var(--eb-accent);border-radius:999px;padding:5px 10px}
+.eb-bar{display:flex;gap:3px;height:34px;padding:4px;border-radius:9px;background:var(--eb-bg);border:1.5px solid var(--eb-line)}
+.eb-bar i{flex:1;border-radius:4px;background:var(--eb-accent);opacity:.85}
+.eb-bar i:nth-child(odd){opacity:.62}
+.eb-episode{display:flex;align-items:center;gap:14px;padding:10px;border-radius:14px;background:var(--eb-bg);border:1.5px solid var(--eb-accent)}
+.eb-cover{width:64px;height:64px;flex:none;border-radius:8px;background:#3d5c2a;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:7px 7px 6px 10px;box-shadow:inset 4px 0 0 #0000002e}
+.eb-cover b{font:700 12px/1.1 Georgia,serif}
+.eb-cover small{font-size:6.5px;opacity:.8}
+.eb-episode-text{display:grid;gap:2px;min-width:0}
+.eb-episode-text b{font-size:16px;line-height:1.2}
+.eb-episode-text span{color:var(--eb-dim);font:500 11px/1.4 var(--eb-mono)}
+.eb-episode-text .eb-new{color:var(--eb-accent);letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.eb-play{margin-left:auto;width:38px;height:38px;flex:none;border-radius:50%;background:var(--eb-fill);position:relative}
+.eb-play:after{content:"";position:absolute;left:15px;top:12px;border-left:11px solid var(--eb-fill-fg);border-block:7px solid transparent}
+@media (prefers-reduced-motion:no-preference){
+.eb-file{animation:eb-drop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes eb-drop{0%{opacity:0;transform:translateY(-8px) scale(.9)}}
+.eb-bar i{transform-origin:left;animation:eb-fill .4s ease-out both;animation-delay:calc(.8s + var(--i) * 50ms)}
+@keyframes eb-fill{0%{transform:scaleX(0);opacity:0}}
+.eb-episode{animation:eb-arrive .6s cubic-bezier(.2,.8,.2,1) 1.7s both}
+@keyframes eb-arrive{0%{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
 <body>
@@ -216,13 +249,15 @@ a{color:inherit}
 
 <section id="binder" class="eb-section" aria-labelledby="eb-binder-title">
 <div class="eb-modes">
-<article class="eb-mode eb-mode-b"><p class="eb-label">Works well with Binder</p><h3>Got a book in 40 pieces?</h3><p>Binder is Earbook's companion: it merges multipart audiobooks into a single M4B with a chapter for each part, checks the result, and cleans up the pieces. Earbook picks up the finished book within seconds, cover and all.</p>
+<article class="eb-mode eb-mode-b"><p class="eb-label">Works well with Binder</p><h3>Got a book in 14 pieces?</h3><p>Binder is Earbook's companion: it merges multipart audiobooks into a single M4B with a chapter for each part, checks the result, and cleans up the pieces. Earbook picks up the finished book within seconds, cover and all.</p>
 <div class="eb-actions"><a class="eb-btn eb-btn-line" style="border-color:#1d140455;color:#1d1404" href="https://github.com/theprinceofspace/binder">Binder on GitHub</a></div></article>
 <article class="eb-mode"><p class="eb-label">Together</p><h3>Folder in, feed out</h3>
-<div class="eb-feed" aria-label="Illustration: a book's 14 part files become one book, then an episode in your feed.">
-<div class="eb-ep"><i style="background:repeating-linear-gradient(90deg,var(--eb-line) 0 4px,transparent 4px 7px)"></i><div><b>Dracula, Part 01 to Part 14</b><span>14 files · Binder merges</span></div></div>
-<div class="eb-ep"><i style="background:#3d5c2a"></i><div><b>Dracula.m4b</b><span>1 file · 14 chapters · Earbook adds it</span></div></div>
-<div class="eb-ep" style="border-color:var(--eb-accent)"><i style="background:#3d5c2a"></i><div><b>Dracula</b><span>New episode · 15 hr 30 min</span></div></div>
+<div class="eb-flow" role="img" aria-label="Illustration: Dracula as 14 separate part files; Binder merges them into one M4B file with 14 chapters; Earbook adds it to your podcast feed as a single new episode.">
+<div class="eb-flow-step"><p class="eb-flow-name"><span>Dracula/</span><span>14 files</span></p><div class="eb-files"><span class="eb-file" style="--i:1"><b>01</b></span><span class="eb-file" style="--i:2"><b>02</b></span><span class="eb-file" style="--i:3"><b>03</b></span><span class="eb-file" style="--i:4"><b>04</b></span><span class="eb-file" style="--i:5"><b>05</b></span><span class="eb-file" style="--i:6"><b>06</b></span><span class="eb-file" style="--i:7"><b>07</b></span><span class="eb-file" style="--i:8"><b>08</b></span><span class="eb-file" style="--i:9"><b>09</b></span><span class="eb-file" style="--i:10"><b>10</b></span><span class="eb-file" style="--i:11"><b>11</b></span><span class="eb-file" style="--i:12"><b>12</b></span><span class="eb-file" style="--i:13"><b>13</b></span><span class="eb-file" style="--i:14"><b>14</b></span></div></div>
+<div class="eb-flow-arrow"><span>Binder merges</span></div>
+<div class="eb-flow-step"><p class="eb-flow-name"><span>Dracula.m4b</span><span>1 file · 14 chapters</span></p><div class="eb-bar"><i style="--i:0;flex-grow:7"></i><i style="--i:1;flex-grow:10"></i><i style="--i:2;flex-grow:8"></i><i style="--i:3;flex-grow:12"></i><i style="--i:4;flex-grow:9"></i><i style="--i:5;flex-grow:11"></i><i style="--i:6;flex-grow:6"></i><i style="--i:7;flex-grow:10"></i><i style="--i:8;flex-grow:13"></i><i style="--i:9;flex-grow:8"></i><i style="--i:10;flex-grow:9"></i><i style="--i:11;flex-grow:11"></i><i style="--i:12;flex-grow:7"></i><i style="--i:13;flex-grow:9"></i></div></div>
+<div class="eb-flow-arrow"><span>Earbook adds it</span></div>
+<div class="eb-flow-step"><div class="eb-episode"><div class="eb-cover"><b>Dracula</b><small>Bram Stoker</small></div><div class="eb-episode-text"><span class="eb-new">New episode</span><b>Dracula</b><span>15 hr 30 min · 14 chapters</span></div><span class="eb-play" aria-hidden="true"></span></div></div>
 </div></article>
 </div>
 </section>
