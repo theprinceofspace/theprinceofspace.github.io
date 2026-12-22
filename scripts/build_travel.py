@@ -73,8 +73,12 @@ def is_jeffs(row):
 
 
 def is_past(row, today):
+    # Never show upcoming trips. Data from the Apps Script marks them Upcoming=yes
+    # (with no dates); with the published sheet, a future Start date means upcoming.
+    if row.get("Upcoming", "").lower() == "yes":
+        return False
     start = parse_date(row.get("Start", ""))
-    return start is None or start <= today   # never show upcoming trips
+    return start is None or start <= today
 
 
 def nominatim(query):
