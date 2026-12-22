@@ -183,6 +183,14 @@ a{color:inherit}
 @keyframes eb-fill{0%{transform:scaleX(0);opacity:0}}
 .eb-episode{animation:eb-arrive .6s cubic-bezier(.2,.8,.2,1) 1.7s both}
 @keyframes eb-arrive{0%{opacity:0;transform:translateY(8px)}}}
+
+.eb-binder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--eb-fill);color:var(--eb-fill-fg);border-radius:22px;padding:clamp(22px,3.5vw,44px)}
+.eb-binder .eb-label{color:var(--eb-fill-fg)}
+.eb-binder h3{letter-spacing:-.04em;margin-bottom:12px;font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1.05}
+.eb-binder-text p:not(.eb-label){font-size:17px;max-width:46ch}
+.eb-binder-art{--eb-bg:#121212;--eb-bg2:#1b1b1b;--eb-ink:#f2f2f2;--eb-dim:#8f8c86;--eb-line:#f2f2f221;--eb-accent:#f0a830;--eb-fill:#f0a830;--eb-fill-fg:#1d1404;background:#1b1b1b;color:#f2f2f2;border-radius:16px;padding:clamp(16px,2.4vw,26px);box-shadow:0 20px 50px #0000004d}
+.eb-binder-art .eb-flow{margin-top:0}
+@media (width<=860px){.eb-binder{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -242,17 +250,17 @@ a{color:inherit}
 </section>
 
 <section id="binder" class="eb-section" aria-labelledby="eb-binder-title">
-<div class="eb-modes">
-<article class="eb-mode eb-mode-b"><p class="eb-label">Works well with Binder</p><h3>Got a book in 14 pieces?</h3><p>Binder is Earbook's companion: it merges multipart audiobooks into a single M4B with a chapter for each part, checks the result, and cleans up the pieces. Earbook picks up the finished book within seconds, cover and all.</p>
-<div class="eb-actions"><a class="eb-btn eb-btn-line" style="border-color:#1d140455;color:#1d1404" href="https://github.com/theprinceofspace/binder">Binder on GitHub</a></div></article>
-<article class="eb-mode"><p class="eb-label">Together</p><h3>Folder in, feed out</h3>
-<div class="eb-flow" role="img" aria-label="Illustration: Dracula as 14 separate part files; Binder merges them into one M4B file with 14 chapters; Earbook adds it to your podcast feed as a single new episode.">
+<div class="eb-binder">
+<div class="eb-binder-text"><p class="eb-label">Works well with Binder</p><h3 id="eb-binder-title">Got a book in 14 pieces?</h3><p>Binder is Earbook's companion: it merges multipart audiobooks into a single M4B with a chapter for each part, checks the result, and cleans up the pieces. Earbook picks up the finished book within seconds, cover and all.</p>
+<div class="eb-actions"><a class="eb-btn eb-btn-line" style="border-color:#1d140455;color:#1d1404" href="https://github.com/theprinceofspace/binder">Binder on GitHub</a></div></div>
+<div class="eb-binder-art"><div class="eb-flow" role="img" aria-label="Illustration: Dracula as 14 separate part files; Binder merges them into one M4B file with 14 chapters; Earbook adds it to your podcast feed as a single new episode.">
 <div class="eb-flow-step"><p class="eb-flow-name"><span>Dracula/</span><span>14 files</span></p><div class="eb-files"><span class="eb-file" style="--i:1"><b>01</b></span><span class="eb-file" style="--i:2"><b>02</b></span><span class="eb-file" style="--i:3"><b>03</b></span><span class="eb-file" style="--i:4"><b>04</b></span><span class="eb-file" style="--i:5"><b>05</b></span><span class="eb-file" style="--i:6"><b>06</b></span><span class="eb-file" style="--i:7"><b>07</b></span><span class="eb-file" style="--i:8"><b>08</b></span><span class="eb-file" style="--i:9"><b>09</b></span><span class="eb-file" style="--i:10"><b>10</b></span><span class="eb-file" style="--i:11"><b>11</b></span><span class="eb-file" style="--i:12"><b>12</b></span><span class="eb-file" style="--i:13"><b>13</b></span><span class="eb-file" style="--i:14"><b>14</b></span></div></div>
 <div class="eb-flow-arrow"><span>Binder merges</span></div>
 <div class="eb-flow-step"><p class="eb-flow-name"><span>Dracula.m4b</span><span>1 file · 14 chapters</span></p><div class="eb-bar"><i style="--i:0;flex-grow:7"></i><i style="--i:1;flex-grow:10"></i><i style="--i:2;flex-grow:8"></i><i style="--i:3;flex-grow:12"></i><i style="--i:4;flex-grow:9"></i><i style="--i:5;flex-grow:11"></i><i style="--i:6;flex-grow:6"></i><i style="--i:7;flex-grow:10"></i><i style="--i:8;flex-grow:13"></i><i style="--i:9;flex-grow:8"></i><i style="--i:10;flex-grow:9"></i><i style="--i:11;flex-grow:11"></i><i style="--i:12;flex-grow:7"></i><i style="--i:13;flex-grow:9"></i></div></div>
 <div class="eb-flow-arrow"><span>Earbook adds it</span></div>
 <div class="eb-flow-step"><div class="eb-episode"><div class="eb-cover"><b>Dracula</b><small>Bram Stoker</small></div><div class="eb-episode-text"><span class="eb-new">New episode</span><b>Dracula</b><span>15 hr 30 min · 14 chapters</span></div><span class="eb-play" aria-hidden="true"></span></div></div>
-</div></article>
+</div>
+</div>
 </div>
 </section>
 
