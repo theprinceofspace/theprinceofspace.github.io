@@ -200,6 +200,68 @@ a{color:inherit}
 .eb-car-stage img.on{opacity:1}
 .eb-car-cap{color:var(--eb-muted);margin-top:14px;font-size:14.5px;min-height:2.9em;max-width:70ch}
 @media (prefers-reduced-motion:reduce){.eb-car-stage img{transition:none}}
+
+.eb-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(28px,4vw,56px);align-items:center}
+.eb-hero-grid .eb-lede{max-width:46ch}
+@media (width<=1100px){.eb-hero-grid{grid-template-columns:1fr}.eb-how{max-width:640px}}
+.eb-car-label{margin-top:clamp(56px,6vw,88px)}
+.eb-car-label+.eb-hero-shot{margin-top:0}
+.eb-how{--eb-bg:#121212;--eb-bg2:#1b1b1b;--eb-ink:#f2f2f2;--eb-dim:#8f8c86;--eb-line:#f2f2f221;--eb-accent:#f0a830;color:#f2f2f2;background:#1b1b1b;border:1.5px solid var(--eb-line);border-radius:20px;padding:22px 18px 20px;display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1.3fr);align-items:stretch;box-shadow:0 30px 70px #0000004d}
+:root[data-theme=light] .eb-how{border-color:transparent}
+.eb-how-col{display:grid;grid-template-rows:auto repeat(3,1fr);gap:8px;min-width:0}
+.eb-how-label{color:var(--eb-dim);font:500 10px/1.3 var(--eb-mono);letter-spacing:.1em;text-transform:uppercase;align-self:end}
+.eb-in{display:flex;align-items:center;gap:7px;min-width:0;background:var(--eb-bg);border:1.5px solid var(--eb-line);border-radius:9px;padding:7px}
+.eb-in-icon{position:relative;flex:none;width:24px;height:30px;border-radius:4px;background:#242424;border:1.5px solid var(--eb-line);display:grid;place-items:end center;padding-bottom:3px}
+.eb-in-icon:before{content:"";position:absolute;top:-1.5px;right:-1.5px;width:9px;height:8px;background:linear-gradient(225deg,#1b1b1b 50%,#f2f2f233 50%)}
+.eb-in-icon b{font:700 6.5px/1 var(--eb-mono);color:var(--eb-accent)}
+.eb-in-name{font:500 10.5px/1.2 var(--eb-mono);color:var(--eb-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eb-how-wire{position:relative}
+.eb-wires{position:absolute;left:0;right:0;top:calc(10px + 1.3em);bottom:0;width:100%;height:calc(100% - 10px - 1.3em);overflow:visible}
+.eb-wires path{fill:none;stroke:var(--eb-accent);stroke-width:1.75;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.85}
+.eb-down{display:none}
+.eb-how-hub{grid-template-rows:none;align-content:center;justify-items:center;text-align:center;gap:6px;padding:0 2px}
+.eb-how-hub img{border-radius:15px;box-shadow:0 0 0 1px var(--eb-line),0 0 30px #f0a83033}
+.eb-how-hub>b{font-size:15px;letter-spacing:-.02em}
+.eb-how-hub ul{list-style:none;padding:0;margin:2px 0 0;display:grid;gap:3px;text-align:left}
+.eb-how-hub li{font:500 10px/1.3 var(--eb-mono);color:var(--eb-ink);display:flex;gap:5px;align-items:center;white-space:nowrap}
+.eb-how-hub li:before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--eb-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='%231d1404' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.eb-pill{margin-top:6px;border:1.5px solid var(--eb-accent);color:var(--eb-accent);border-radius:999px;padding:4px 9px;font:600 9.5px/1 var(--eb-mono);letter-spacing:.02em;white-space:nowrap}
+.eb-app{background:var(--eb-bg);border:1.5px solid var(--eb-line);border-radius:10px;padding:6px 7px 7px;min-width:0;display:grid;gap:5px;align-content:center}
+.eb-app-name{font:600 9px/1 var(--eb-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--eb-dim)}
+.eb-app-row{display:flex;gap:7px;align-items:center;min-width:0}
+.eb-app-cover{flex:none;width:28px;height:28px;border-radius:5px;background:#3d5c2a;color:#fff;font:700 5.5px/1.1 Georgia,serif;padding:4px 3px 0 5px;box-shadow:inset 2px 0 0 #0000002e}
+.eb-app-text{display:grid;min-width:0}
+.eb-app-text b{font-size:12px;line-height:1.2}
+.eb-app-text small{font:500 8.5px/1.3 var(--eb-mono);color:var(--eb-accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (width<=600px){
+  .eb-car-label{display:none}
+  .eb-how{grid-template-columns:1fr;padding:18px;gap:0}
+  .eb-how-in{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto}
+  .eb-how-in .eb-how-label{grid-column:1/-1}
+  .eb-in{flex-direction:column;text-align:center}
+  .eb-in-name{white-space:normal;font-size:10px}
+  .eb-wires{display:none}
+  .eb-down{display:block;height:34px;position:relative}
+  .eb-down:before{content:"";position:absolute;left:50%;top:6px;bottom:8px;width:2px;margin-left:-1px;background:var(--eb-accent);border-radius:2px}
+  .eb-down:after{content:"";position:absolute;left:50%;bottom:2px;margin-left:-6px;border:6px solid transparent;border-top:7px solid var(--eb-accent);border-bottom:0}
+  .eb-how-hub{padding:4px 0}
+  .eb-how-out{grid-template-rows:auto}
+}
+@media (prefers-reduced-motion:no-preference){
+  .eb-in{animation:eb-slide .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.2s + var(--i) * 120ms)}
+  @keyframes eb-slide{0%{opacity:0;transform:translateX(-12px)}}
+  .eb-how-hub img{animation:eb-pulse .7s ease-out .75s both}
+  @keyframes eb-pulse{0%{transform:scale(.85);opacity:.4}60%{transform:scale(1.06)}}
+  .eb-how-hub li{animation:eb-tick .4s ease-out both;animation-delay:calc(1.1s + var(--i) * 220ms)}
+  @keyframes eb-tick{0%{opacity:0;transform:translateY(4px)}}
+  .eb-pill{animation:eb-tick .4s ease-out 1.85s both}
+  .eb-wires path{stroke-dasharray:1000;stroke-dashoffset:1000;animation:eb-draw .7s ease-out forwards}
+  .eb-how-wire:first-of-type .eb-wires path{animation-delay:.45s}
+  .eb-wires-out path{animation-delay:2.05s !important}
+  @keyframes eb-draw{to{stroke-dashoffset:0}}
+  .eb-app{animation:eb-pop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(2.55s + var(--i) * 160ms)}
+  @keyframes eb-pop{0%{opacity:0;transform:scale(.94)}}
+}
 </style>
 </head>
 <body>
@@ -207,11 +269,20 @@ a{color:inherit}
 <nav class="eb-nav" aria-label="Earbook sections"><a href="#top" class="eb-brand" aria-label="Earbook home"><img src="/projects/earbook/img/app-icon-168.png" alt="" width="30" height="30"><strong>Earbook</strong></a><span class="eb-nav-links"><a href="#how">How it works</a><a href="#perks">What you get</a><a href="#install">Install</a><a href="#binder">Binder</a><a class="eb-nav-cta" href="https://github.com/theprinceofspace/earbook">GitHub</a></span></nav>
 
 <section id="top" class="eb-hero" aria-labelledby="eb-title">
-<p class="eb-label">Free · Open source · Self-hosted</p>
+<div class="eb-hero-grid"><div class="eb-hero-text"><p class="eb-label">Free · Open source · Self-hosted</p>
 <h1 id="eb-title">Your audiobooks, <em>in any podcast app.</em></h1>
 <p class="eb-lede">Earbook turns the audiobooks and ebooks on your own server into a library you'll actually enjoy browsing. Everyone in your household gets their own private podcast feed, so you listen in the app you already use.</p>
-<div class="eb-actions"><a class="eb-btn eb-btn-play" href="https://github.com/theprinceofspace/earbook">Get it on GitHub</a><a class="eb-btn eb-btn-line" href="#how">How it works</a></div>
+<div class="eb-actions"><a class="eb-btn eb-btn-play" href="https://github.com/theprinceofspace/earbook">Get it on GitHub</a><a class="eb-btn eb-btn-line" href="#how">How it works</a></div></div>
+<div class="eb-how" role="img" aria-label="Illustration: audiobook and ebook files from your folders go into Earbook, which finds each cover, adds a description and makes a private feed link. That one link brings the book into Apple Podcasts, Overcast or Pocket Casts as a new episode.">
+<div class="eb-how-col eb-how-in"><p class="eb-how-label">Your folders</p><div class="eb-in" style="--i:0"><span class="eb-in-icon"><b>M4B</b></span><span class="eb-in-name">Dracula.m4b</span></div><div class="eb-in" style="--i:1"><span class="eb-in-icon"><b>MP3</b></span><span class="eb-in-name">Circe.mp3</span></div><div class="eb-in" style="--i:2"><span class="eb-in-icon"><b>EPUB</b></span><span class="eb-in-name">Emma.epub</span></div></div>
+<div class="eb-how-wire"><svg class="eb-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16.7 C55 16.7 45 50 100 50"/><path d="M0 50 L100 50"/><path d="M0 83.3 C55 83.3 45 50 100 50"/></svg><span class="eb-down" aria-hidden="true"></span></div>
+<div class="eb-how-col eb-how-hub"><img src="/projects/earbook/img/app-icon-168.png" alt="" width="64" height="64"><b>Earbook</b><ul><li style="--i:0">Cover found</li><li style="--i:1">Description added</li><li style="--i:2">Private feed made</li></ul><span class="eb-pill">your-feed-link</span></div>
+<div class="eb-how-wire"><svg class="eb-wires eb-wires-out" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C55 50 45 16.7 100 16.7"/><path d="M0 50 L100 50"/><path d="M0 50 C55 50 45 83.3 100 83.3"/></svg><span class="eb-down" aria-hidden="true"></span></div>
+<div class="eb-how-col eb-how-out"><p class="eb-how-label">Your podcast app</p><div class="eb-app" style="--i:0"><span class="eb-app-name">Apple Podcasts</span><div class="eb-app-row"><span class="eb-app-cover">Dracula</span><span class="eb-app-text"><b>Dracula</b><small>New episode</small></span></div></div><div class="eb-app" style="--i:1"><span class="eb-app-name">Overcast</span><div class="eb-app-row"><span class="eb-app-cover">Dracula</span><span class="eb-app-text"><b>Dracula</b><small>New episode</small></span></div></div><div class="eb-app" style="--i:2"><span class="eb-app-name">Pocket Casts</span><div class="eb-app-row"><span class="eb-app-cover">Dracula</span><span class="eb-app-text"><b>Dracula</b><small>New episode</small></span></div></div></div>
+</div>
+</div>
 <figure class="eb-phone eb-hero-phone"><img src="/projects/earbook/img/phone-home.webp" alt="Earbook's home page on a phone: the latest addition and recently added books." width="602" height="1302"></figure>
+<p class="eb-label eb-car-label">The app</p>
 <div class="eb-hero-shot eb-car" aria-roledescription="carousel" aria-label="Earbook screenshots">
 <div class="eb-car-tabs" role="group" aria-label="Choose a screenshot"><button type="button" aria-pressed="true" data-i="0">Home</button><button type="button" aria-pressed="false" data-i="1">Library</button><button type="button" aria-pressed="false" data-i="2">Book details</button></div>
 <div class="eb-browser"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="eb-car-url">books.example.com</span></div>
