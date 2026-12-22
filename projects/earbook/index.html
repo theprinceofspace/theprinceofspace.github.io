@@ -107,7 +107,7 @@ a{color:inherit}
 .eb-chain h3{margin-bottom:8px}
 .eb-chain p{color:var(--eb-muted);font-size:15px}
 @media (width>=1300px){.eb-chain li+li:before{content:"";border-top:2px solid var(--eb-accent);width:16px;position:absolute;top:28px;left:-16px}}
-.eb-perks{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:34px 40px;display:grid}
+.eb-perks{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:34px 40px;display:grid}
 .eb-perks article{border-top:4px solid var(--eb-accent);padding-top:18px}
 .eb-perks h3{margin-bottom:8px;font-size:24px}
 .eb-perks p{color:var(--eb-muted)}
@@ -205,10 +205,7 @@ a{color:inherit}
 <figure class="eb-shot"><div class="eb-browser"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Library</span></div><img src="/projects/earbook/img/library-light.webp" alt="Earbook's library in light mode: a grid of book covers with a search box and filters for audiobooks and ebooks." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>The library, in light mode. A small badge on each cover tells audiobooks from ebooks.</figcaption></figure>
 <figure class="eb-phone"><img src="/projects/earbook/img/phone-library.webp" alt="Earbook's library on a phone in dark mode, showing a grid of covers." width="602" height="1302" loading="lazy" decoding="async"><figcaption>On your phone.</figcaption></figure>
 </div>
-<div class="eb-pair">
-<figure class="eb-shot"><div class="eb-browser"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Book details</span></div><img src="/projects/earbook/img/details.webp" alt="A book's details in Earbook: large cover, title, author, length, a description and a Download button." width="1400" height="615" loading="lazy" decoding="async"></div><figcaption>Every book gets a cover and a description, even when the file didn't come with one.</figcaption></figure>
-<figure class="eb-shot"><div class="eb-browser"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Settings · People</span></div><img src="/projects/earbook/img/people.webp" alt="Earbook's People settings: each person with when they were last active and how many books and places they downloaded from." width="1200" height="476" loading="lazy" decoding="async"></div><figcaption>Everyone gets their own sign-in and feed, and you can see who's using what.</figcaption></figure>
-</div>
+<figure class="eb-shot" style="margin-top:34px;max-width:900px"><div class="eb-browser"><div class="eb-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Book details</span></div><img src="/projects/earbook/img/details.webp" alt="A book's details in Earbook: large cover, title, author, length, a description and a Download button." width="1400" height="615" loading="lazy" decoding="async"></div><figcaption>Every book gets a cover and a description, even when the file didn't come with one.</figcaption></figure>
 </section>
 
 <section id="how" class="eb-section" aria-labelledby="eb-how-title">
@@ -227,8 +224,6 @@ a{color:inherit}
 <article><h3>Private feeds</h3><p>Every feed link is unique and can be reset in a click. Feeds ask podcast directories and search engines to leave them out, and a link that turns up in too many places pauses itself.</p></article>
 <article><h3>Your files stay put</h3><p>Earbook only reads your library. It never renames, moves or deletes a thing, so you can try it on the books you already have.</p></article>
 <article><h3>Send to Kindle</h3><p>Connect an email account you own and send any ebook to a Kindle in one tap. Earbook remembers each person's Kindle address.</p></article>
-<article><h3>Plays properly everywhere</h3><p>Earbook checks what each file really is and tells podcast apps the truth, so a mislabeled file still plays and long books stream and skip without a hitch.</p></article>
-<article><h3>Set up in the browser</h3><p>Create your account on the first visit. Library name, people, covers, email and limits all live in Settings, not in config files.</p></article>
 <article><h3>Free, for good</h3><p>Open source under the MIT license. No account with anyone, no subscription, nothing phoning home. It runs on your hardware and answers to you.</p></article>
 </div>
 </section>
@@ -241,7 +236,7 @@ a{color:inherit}
 <b>cp</b> .env.example .env    <span style="opacity:.6"># set your two book folders</span>
 <b>docker compose</b> up -d --build</div>
 <p class="eb-small">Then open <code>http://your-server:5566</code> and create your account. Full instructions are in the <a href="https://github.com/theprinceofspace/earbook#readme">README</a>.</p></article>
-<article class="eb-mode"><p class="eb-label">Side B · Listen anywhere</p><h3>Take it outside your home</h3><p>To listen away from home, Earbook needs to be reachable from the internet, like any self-hosted app: forward the port, or put it behind your own domain. Synology's built-in reverse proxy does this with a free certificate.</p><p class="eb-small">Earbook warns you if your feed link only works at home, and tells you how to fix it.</p></article>
+<article class="eb-mode"><p class="eb-label">Side B · Listen anywhere</p><h3>Take it outside your home</h3><p>Want to listen away from home? The <a href="https://github.com/theprinceofspace/earbook#podcast-feed">README</a> covers it, and Earbook tells you if your feed link only works on your home network.</p></article>
 </div>
 <p class="eb-small" style="margin-top:22px;color:var(--eb-dim)">Earbook is for books you own. Feeds are for you and your household.</p>
 </section>
